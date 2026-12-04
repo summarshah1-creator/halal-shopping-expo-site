@@ -1,0 +1,935 @@
+<meta charset="utf-8">
+<title>Halal Shopping Expo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Halal Shopping Expo brings independent halal brands and communities together at shopping expos and food festivals.">
+<link rel="icon" href="assets/hse-icon-gradient.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, but grown-up: an organisation that runs events, not one weekend
+   IDEA the logo's own type system (Urbanist bold over light) and its teal-to-green bag, used like a fashion-retail lookbook
+   PICTURE real event photography and footage set in a staggered editorial column, bleeding off the right edge
+   COLOUR white ground, deep bottle green #06302b for contrast bands, the bag gradient #0a9ec2 to #5cc163 used sparingly, ink #0b1d1a
+   TYPE Urbanist (the logo's typeface) light for display, semibold for emphasis; Inter for body
+   LAYOUT left-aligned throughout: text on a 7-column measure at left, imagery staggered on the right; phone stacks text then images */
+:root{color-scheme:light;
+--bg:light-dark(#ffffff,#061614);--ink:light-dark(#0b1d1a,#e8f2ee);--soft:light-dark(#53645f,#9fb6ae);
+--line:light-dark(#dfe8e4,#1b3531);--tint:light-dark(#f3f7f5,#0b211e);
+--deep:#04352d;--brand:linear-gradient(105deg,#52c09a,#5ec788 50%,#6bd07d);--grad:var(--brand);--accent:light-dark(#1b8f6a,#6bd07d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+h1,h2,h3{font-family:Urbanist,Inter,sans-serif;letter-spacing:-.02em;margin:0 0 .45em;line-height:1.04}
+h1{font-size:clamp(46px,7vw,104px);font-weight:300}
+h2{font-size:clamp(34px,4.4vw,60px);font-weight:300}
+h3{font-size:22px;font-weight:600;letter-spacing:-.01em}
+h1 b,h2 b{font-weight:700}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+img{display:block;max-width:100%}
+.wrap{max-width:1280px;margin:0 auto}
+.band{padding-block:clamp(56px,8vw,128px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.deep{background:var(--deep);color:#e9f4ef}
+.deep a{color:#9fe8c6}
+.tint{background:var(--tint)}
+.lede{font-size:clamp(18px,1.5vw,21px);line-height:1.6;color:var(--soft);max-width:56ch}
+.deep .lede{color:#b5d3c8}
+.label{font:500 15px/1.3 Urbanist,sans-serif;color:var(--soft);margin-bottom:14px;display:block}
+.deep .label{color:#8fbcad}
+.btn{display:inline-flex;align-items:center;gap:.6em;font:600 16px/1 Inter,sans-serif;padding:16px 24px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn .ar{transition:transform .2s}
+.btn:hover .ar{transform:translateX(4px)}
+:focus-visible{outline:3px solid #5cc163;outline-offset:3px}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.grad{background:var(--grad);color:#fff}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.light{background:#fff;color:var(--deep)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.link{font:600 16px Inter;color:var(--ink);text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+.deep .link{color:#fff}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,96px);align-items:start}
+.split.rev{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.rule{border-top:1px solid var(--line);padding-top:22px}
+.deep .rule{border-color:rgba(255,255,255,.16)}
+.muted{color:var(--soft)}
+.small{font-size:14px}
+
+/* header */
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in oklab,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.hdr.small{border-color:var(--line)}
+.hdr .in{display:flex;align-items:center;gap:28px;padding:18px max(5vw,16px);max-width:1380px;margin:0 auto;transition:padding .3s}
+.hdr.small .in{padding-block:10px}
+.brand img{height:50px;width:auto;transition:height .3s}
+.hdr.small .brand img{height:40px}
+.brand .on-dark{display:none}
+.nav{display:flex;gap:26px;margin-left:auto}
+.nav a{color:var(--ink);text-decoration:none;font:500 15px/1 Inter;padding:8px 0;border-bottom:1.5px solid transparent}
+.nav a:hover,.nav a[aria-current=page]{border-color:currentColor}
+.hdr .cta{padding:12px 20px;font-size:15px}
+.burger{display:none;margin-left:auto;background:none;border:0;color:var(--ink);width:46px;height:46px;cursor:pointer}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--grad);width:0}
+@media(max-width:1080px){.nav,.hdr .cta{display:none}.burger{display:block}}
+
+/* drawer */
+.drawer{position:fixed;inset:0;z-index:80;background:var(--deep);color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) max(5vw,16px) calc(30px + env(safe-area-inset-bottom,0px));overflow:auto;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.drawer.open{transform:none}
+.drawer .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.drawer .top img{height:42px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.tiles a{display:block;padding:16px;border-radius:16px;background:rgba(255,255,255,.07);color:#fff;text-decoration:none;font:600 17px/1.2 Urbanist}
+.tiles a:first-child{background:var(--grad)}
+.tiles a small{display:block;font:400 13px/1.35 Inter;opacity:.8;margin-top:6px}
+.drawer nav a{display:block;color:#fff;text-decoration:none;font:300 30px/1 Urbanist;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+body.lock{overflow:hidden}
+
+/* intro */
+.intro{position:fixed;inset:0;z-index:200;background:var(--deep);display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+.intro svg{width:min(42vw,210px);overflow:visible}
+.intro.out{opacity:0;visibility:hidden}
+.intro .skip{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom,0px));right:max(5vw,16px);background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:10px 16px;font:500 14px Inter;cursor:pointer}
+.i-bag{transform-box:fill-box;transform-origin:50% 0%;animation:lift 1.8s cubic-bezier(.3,.7,.2,1) both}
+.i-out{fill:none;stroke:#fff;stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .75s .05s ease-in-out forwards,fadeo .35s .8s forwards}
+.i-fill{transform-box:view-box;animation:rise .7s .4s cubic-bezier(.5,0,.2,1) both}
+.i-cres{transform-box:fill-box;transform-origin:62% 50%;animation:orbit .55s .85s cubic-bezier(.2,.9,.3,1.1) both}
+.i-star{transform-box:fill-box;transform-origin:50% 54%;animation:twinkle .5s 1.15s cubic-bezier(.2,.9,.3,1.3) both}
+.i-glint{animation:glint .6s 1.35s ease-in-out both}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadeo{to{opacity:0}}
+@keyframes rise{from{transform:translateY(300px)}to{transform:none}}
+@keyframes orbit{from{transform:rotate(-140deg) scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes twinkle{from{transform:scale(0) rotate(-72deg)}to{transform:none}}
+@keyframes lift{0%{transform:translateY(10px)}55%{transform:translateY(10px)}75%{transform:translateY(-8px) rotate(-4deg)}100%{transform:none}}
+@keyframes glint{from{transform:translateX(-260px)}to{transform:translateX(300px)}}
+
+/* hero */
+.hero{padding-top:clamp(36px,5vw,72px);overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:center}
+.hero h1{max-width:9.5ch}
+.hero .lede{margin-top:8px}
+.hero .row{margin-top:30px}
+.stack{display:grid;grid-template-columns:1.05fr .95fr;grid-template-rows:auto auto;gap:14px;margin-right:calc(-1*max(5vw,16px))}
+.stack>*{border-radius:22px;overflow:hidden;background:var(--tint)}
+.stack .v{grid-row:span 2;aspect-ratio:9/15;position:relative}
+.stack video,.stack img{width:100%;height:100%;object-fit:cover}
+.stack .p1{aspect-ratio:4/4.4;margin-top:48px}
+.stack .p2{aspect-ratio:4/4.6;margin-right:-10%}
+.vidctl{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.5);color:#fff;border:0;border-radius:999px;padding:9px 14px;font:500 13px Inter;cursor:pointer;backdrop-filter:blur(6px)}
+@media(max-width:860px){.hero .grid{grid-template-columns:1fr}.stack{margin-right:0}.stack .p2{margin-right:0}}
+
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+.fig b{display:block;font:300 clamp(56px,7vw,104px)/1 Urbanist;letter-spacing:-.03em;margin-bottom:10px}
+.fig b .u{font-weight:600}
+.fig span{color:var(--soft);font-size:15px}
+.deep .fig span{color:#a9cbbf}
+
+/* what we do */
+.do h3{margin-top:6px}
+.do p{color:var(--soft)}
+.do .n{font:600 15px Urbanist;color:var(--accent)}
+
+/* events */
+.ev{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,72px);padding-block:clamp(32px,5vw,64px);border-top:1px solid var(--line)}
+.ev:last-child{border-bottom:1px solid var(--line)}
+.ev .meta{display:grid;gap:4px;margin:18px 0 24px;font-size:15px;color:var(--soft)}
+.ev .meta b{color:var(--ink);font-weight:600}
+.ev .pics{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.ev .pics img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px}
+.ev .pics img:first-child{aspect-ratio:auto;grid-row:span 1}
+.ev h3{font:300 clamp(32px,3.6vw,48px)/1.05 Urbanist;letter-spacing:-.02em}
+
+/* next */
+.next{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,6vw,96px);align-items:end}
+
+/* strip */
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.strip button{flex:0 0 clamp(200px,23vw,300px);scroll-snap-align:start;border:0;padding:0;border-radius:18px;overflow:hidden;cursor:zoom-in;background:var(--tint)}
+.strip img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .5s}
+.strip button:hover img{transform:scale(1.04)}
+.sbtn{width:46px;height:46px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:18px}
+
+/* logos */
+.logos{position:relative;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);cursor:grab;touch-action:pan-y}
+.logos::-webkit-scrollbar{display:none}
+.logos .track{display:flex;gap:clamp(56px,8vw,110px);align-items:center;width:max-content;padding:18px 40px}
+.logos button{background:none;border:0;padding:0;cursor:pointer;opacity:.78;transition:opacity .2s}
+.logos button:hover{opacity:1}
+.logos img{width:auto;pointer-events:none;user-select:none}
+
+/* gallery */
+.filters{display:flex;flex-wrap:wrap;gap:22px;margin:8px 0 30px;border-bottom:1px solid var(--line)}
+.filters button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 0;margin-bottom:-1px;font:500 16px Inter;color:var(--soft);cursor:pointer}
+.filters button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.gal{columns:4 230px;column-gap:14px}
+.gal button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;border-radius:16px;overflow:hidden;cursor:zoom-in;background:var(--tint);break-inside:avoid;position:relative}
+.gal img{width:100%;height:auto;transition:transform .5s}
+.gal button:hover img{transform:scale(1.03)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;text-align:left;font:500 13px/1.35 Inter;color:#fff;padding:28px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.6));opacity:0;transition:opacity .25s}
+.gal button:hover figcaption,.gal button:focus-visible figcaption{opacity:1}
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,1000px);color:inherit}
+dialog::backdrop{background:rgba(3,18,16,.9);backdrop-filter:blur(4px)}
+.lb{display:grid;gap:12px;justify-items:start}
+.lb img{max-height:80svh;width:auto;max-width:100%;border-radius:14px}
+.lb p{color:#fff;margin:0}
+.x{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;background:#fff;color:#000;border:0;border-radius:999px;width:46px;height:46px;font-size:22px;cursor:pointer}
+.pop{background:var(--deep);color:#e9f4ef;border-radius:24px;padding:32px;max-width:520px}
+.pop p{color:#b5d3c8}
+
+/* exhibitors */
+.wall{columns:3 220px;column-gap:40px}
+.wall a{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;break-inside:avoid;font-weight:500}
+.wall a span{color:var(--soft);font-weight:400;font-size:14px;text-align:right}
+.wall a:hover{color:var(--accent)}
+.reasons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,72px)}
+.reasons div{padding:26px 0;border-top:1px solid var(--line)}
+.reasons p{color:var(--soft);margin:0}
+
+/* forms */
+form{display:grid;gap:18px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+label{display:grid;gap:7px;font:500 14px/1.3 Inter}
+label .opt{font-weight:400;color:var(--soft)}
+input,select,textarea{font:16px Inter,sans-serif;padding:14px 15px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none}
+textarea{min-height:120px;resize:vertical}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}
+legend{font:500 14px Inter;margin-bottom:8px}
+.choice{display:flex;flex-wrap:wrap;gap:8px}
+.choice label{display:flex;align-items:center;gap:9px;font-weight:500;padding:11px 15px;border:1px solid var(--line);border-radius:999px;cursor:pointer}
+.choice label:has(input:checked){border-color:var(--accent);background:color-mix(in oklab,var(--accent) 10%,transparent)}
+.choice input{width:auto;accent-color:#0f8a6c;margin:0}
+.steps{display:flex;gap:8px;margin-bottom:4px}
+.steps span{flex:1;height:3px;border-radius:9px;background:var(--line)}
+.steps span.on{background:var(--grad)}
+.formcard{padding:clamp(22px,3.4vw,44px);border:1px solid var(--line);border-radius:24px;background:var(--bg)}
+.result{border-radius:18px;padding:22px;background:var(--tint);border:1px solid var(--line);margin-top:20px}
+.result pre{white-space:pre-wrap;font:14px/1.55 ui-monospace,Menlo,monospace;background:var(--bg);border-radius:12px;padding:14px;max-height:260px;overflow:auto;border:1px solid var(--line)}
+.deep .formcard{background:#0a3a34;border-color:rgba(255,255,255,.14)}
+.deep input,.deep select{background:#06302b;border-color:rgba(255,255,255,.18);color:#fff}
+.deep .result{background:#0a3a34;border-color:rgba(255,255,255,.14)}
+.deep .result pre{background:#06302b;border-color:rgba(255,255,255,.14);color:#e9f4ef}
+.deep .choice label{border-color:rgba(255,255,255,.2)}
+
+/* sponsor */
+.headline{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);border-radius:28px;overflow:hidden;background:var(--deep);color:#e9f4ef}
+.headline .c{padding:clamp(28px,4vw,56px)}
+.headline img{width:100%;height:100%;object-fit:cover;min-height:340px}
+.headline ul,.tier ul{margin:18px 0 28px;padding:0;list-style:none;display:grid;gap:10px}
+.headline li,.tier li{padding-left:22px;position:relative}
+.headline li::before,.tier li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:#5cc163}
+.headline li{color:#cfe6dc}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(28px,4vw,48px)}
+.tier{border-top:1px solid var(--line);padding-top:24px;display:flex;flex-direction:column}
+.tier li{color:var(--soft)}
+.tier .link{margin-top:auto;align-self:start}
+
+/* faq */
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;font:500 20px/1.35 Urbanist;padding:22px 44px 22px 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:8px;top:50%;width:14px;height:14px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-70%) rotate(45deg);transition:transform .25s}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq details p{color:var(--soft);max-width:66ch;padding-bottom:12px}
+
+/* inner pages */
+.ph{padding-top:clamp(40px,6vw,96px);padding-bottom:clamp(36px,5vw,72px);border-bottom:1px solid var(--line)}
+.ph .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:end}
+.crumb{display:flex;gap:10px;align-items:center;font:500 14px Inter;color:var(--soft);margin-bottom:28px}
+.crumb a{color:var(--ink);text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.crumb a:hover{color:var(--accent)}
+.explore{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.explore a{display:block;padding-top:20px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font:300 28px/1.1 Urbanist;letter-spacing:-.01em}
+.explore a span{display:block;font:400 15px/1.4 Inter;color:var(--soft);margin-top:8px}
+.explore a:hover{color:var(--accent)}
+[data-page]{display:none}
+[data-page].show{display:block;animation:pg .5s ease both}
+@keyframes pg{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.table{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+
+/* footer */
+footer{background:#041d1a;color:#c7ddd4}
+footer a{color:#fff;text-decoration:none}
+footer a:hover{text-decoration:underline}
+.fgrid4{display:grid;grid-template-columns:1.5fr repeat(3,minmax(0,1fr));gap:40px}
+footer h4{font:600 15px Urbanist;color:#fff;margin:0 0 14px;letter-spacing:.01em}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools button,.tools select{font:500 14px Inter;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:9px 14px;cursor:pointer;width:auto}
+.tools select option{color:#000}
+.smr{display:flex;align-items:center;gap:14px;padding-top:26px;margin-top:44px;border-top:1px solid rgba(255,255,255,.12);flex-wrap:wrap;justify-content:space-between;font-size:14px}
+.smr a{display:inline-flex;align-items:center;gap:10px}
+.smr img{height:22px;width:auto}
+.soc{display:flex;gap:10px;margin-top:20px}
+.soc a{width:42px;height:42px;border-radius:999px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2)}
+.soc svg{width:18px;height:18px;fill:#fff}
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:48px;height:48px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer;opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+:root[data-theme=dark] .brand .on-light,:root[data-theme=dark] .on-light-only{display:none}
+:root[data-theme=dark] .brand .on-dark{display:block}
+
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media(max-width:900px){.split,.split.rev,.ph .grid,.next,.headline,.fgrid4,.ev{grid-template-columns:1fr}.cols3,.tiers,.explore,.figs{grid-template-columns:1fr}.figs{gap:28px}.reasons{grid-template-columns:1fr}.headline img{min-height:240px;max-height:320px}}
+@media(max-width:600px){.fgrid{grid-template-columns:1fr}.gal{columns:2 140px;column-gap:10px}.gal button{margin-bottom:10px}.ev .pics{grid-template-columns:1fr 1fr}.ev .pics img:first-child{grid-column:span 2;aspect-ratio:4/3}.hdr .brand img{height:42px}.stack .p1{margin-top:28px}}
+
+/* v3: full-bleed video hero behind the header, centred layout */
+body.onhero .hdr{position:fixed;left:0;right:0}
+body.onhero .hdr:not(.solid){background:transparent;backdrop-filter:none;border-color:transparent}
+body.onhero .hdr:not(.solid) .nav a{color:#fff}
+body.onhero .hdr:not(.solid) .burger{color:#fff}
+body.onhero .hdr:not(.solid) .cta{background:#fff;color:#06302b}
+body.onhero .hdr:not(.solid) .brand .on-light{display:none!important}
+body.onhero .hdr:not(.solid) .brand .on-dark{display:block!important}
+body.onhero .hdr:not(.solid) .prog{opacity:0}
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;color:#fff;background:#06302b;padding:calc(120px + env(safe-area-inset-top,0px)) max(5vw,16px) 120px}
+.hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,22,20,.78) 0%,rgba(4,36,32,.38) 34%,rgba(4,36,32,.5) 62%,rgba(3,22,20,.92) 100%),linear-gradient(110deg,rgba(10,158,194,.28),rgba(92,193,99,.18))}
+.hin{position:relative;text-align:center;max-width:900px;display:grid;justify-items:center}
+.hero h1{max-width:none;color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.hero .lede{color:rgba(255,255,255,.88);margin-inline:auto}
+.hero .row{justify-content:center;margin-top:30px}
+.hero .btn.line{color:#fff}
+.vidctl{position:absolute;left:auto;right:max(5vw,16px);bottom:28px}
+.cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:26px;height:42px;border:1.5px solid rgba(255,255,255,.6);border-radius:999px}
+.cue span{position:absolute;left:50%;top:9px;width:3px;height:8px;margin-left:-1.5px;border-radius:3px;background:#fff;animation:cue 1.8s infinite}
+@keyframes cue{0%{opacity:0;transform:none}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+.homegal{columns:4 220px}
+.homegal button{position:relative}
+/* centring */
+.band .wrap{text-align:center}
+.head,.split>div:first-child,.next>div:first-child{max-width:820px;margin-inline:auto}
+.head{margin-bottom:clamp(24px,4vw,48px)}
+.split,.split.rev,.next,.ph .grid{grid-template-columns:1fr!important;justify-items:center;gap:clamp(20px,3vw,36px)}
+.lede{margin-inline:auto}
+.row{justify-content:center}
+.crumb{justify-content:center}
+.figs,.cols3,.do,.reasons,.tiers,.explore{text-align:center}
+.cols3.do{margin-top:clamp(24px,4vw,48px)}
+.fig b{margin-inline:auto}
+.reasons{max-width:960px;margin-inline:auto}
+.formcard{width:100%;max-width:640px;margin-inline:auto;text-align:left}
+.formcard .row{justify-content:flex-start}
+.result{text-align:left}
+.faq{width:100%;max-width:820px;text-align:left}
+.wall{width:100%;text-align:left}
+.filters{justify-content:center}
+.headline{text-align:left}
+.tier{align-items:center}.tier ul{text-align:left}.tier .link{align-self:center}
+.split img,.split>div>img{margin-inline:auto}
+.split>div:last-child{width:100%}
+.ph{padding-top:clamp(48px,7vw,110px)}
+table{text-align:left}
+.choice{justify-content:flex-start}
+footer .wrap{text-align:left}
+#explore .label{text-align:center}
+.ph .grid{gap:6px!important}.ph h1{margin-bottom:.2em}
+
+/* v4: logo-gradient theme (logo background #59ae91 to #70bf7e, brightened) */
+.deep{background:var(--brand);color:#04352d}
+.deep h2,.deep .fig b{color:#fff;text-shadow:0 1px 18px rgba(4,53,45,.18)}
+.deep h2 b{color:#04352d;text-shadow:none}
+.deep .lede,.deep .fig span{color:#0a4a3e}
+.deep .label{color:#0b5345}
+.deep a,.deep .link{color:#04352d}
+.deep .rule{border-color:rgba(4,53,45,.22)}
+.deep .formcard{background:#fff;border-color:transparent;color:#0b1d1a;box-shadow:0 20px 60px rgba(4,53,45,.18)}
+.deep input,.deep select{background:#fff;border-color:#d5e6df;color:#0b1d1a}
+.deep .choice label{border-color:#d5e6df}
+.deep .formcard .btn.light{background:#04352d;color:#fff}
+.deep .result{background:#f3f9f6;border-color:#d5e6df;color:#0b1d1a}
+.deep .result pre{background:#fff;border-color:#d5e6df;color:#0b1d1a}
+.deep .result .btn.pri{background:#04352d;color:#fff}
+.headline{background:var(--brand);color:#04352d}
+.headline h2{color:#fff}.headline h2 b{color:#04352d}
+.headline p{color:#0a4a3e!important}.headline li{color:#0a4a3e}
+.headline li::before{background:#04352d}
+.headline .label{color:#0b5345}
+.tier li::before{background:#52c09a}
+.pop{background:var(--brand);color:#04352d}.pop p{color:#0a4a3e}
+.intro{background:var(--brand)}
+.drawer{background:var(--brand);color:#04352d}
+.drawer .burger{color:#04352d!important}
+.tiles a{background:rgba(255,255,255,.32);color:#04352d}
+.tiles a:first-child{background:#fff}
+.drawer nav a{color:#04352d;border-color:rgba(4,53,45,.15)}
+.hero{background:#52c09a}
+.hshade{background:linear-gradient(180deg,rgba(3,40,33,.62) 0%,rgba(3,40,33,.22) 36%,rgba(3,40,33,.3) 64%,rgba(3,40,33,.7) 100%),linear-gradient(105deg,rgba(82,192,154,.5),rgba(107,208,125,.38))}
+body.onhero .hdr:not(.solid) .cta{color:#04352d}
+footer{background:var(--brand);color:#04352d}
+footer a{color:#04352d}
+footer h4{color:#04352d}
+.tools button,.tools select{color:#04352d;border-color:rgba(4,53,45,.3)}
+.soc a{border-color:rgba(4,53,45,.3)}.soc svg{fill:#04352d}
+.smr{border-color:rgba(4,53,45,.2)}
+#langNote{color:#0a4a3e!important}
+.btn.grad{color:#04352d}
+.steps span.on{background:var(--brand)}
+.prog{background:var(--brand)}
+.smr img{filter:brightness(0);opacity:.85}
+
+/* v5 */
+.logos{overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none}
+.logos.grab{cursor:grabbing}
+.logos .track{will-change:transform;padding:18px 0;gap:0}
+.logos button{opacity:1;padding:0 clamp(32px,4.5vw,64px);transition:transform .25s}
+.logos button:hover{transform:scale(1.06)}
+.logoband{background:#fff!important;color-scheme:light;color:#53645f}
+.logoband .label{color:#53645f!important}
+.pop{background:#fff;color:#0b1d1a;text-align:center;color-scheme:light}.pop p{color:#53645f}
+.pop .btn.pri{background:#04352d;color:#fff}
+/* footer: centred */
+footer{text-align:center}
+footer .wrap{text-align:center!important}
+.fstack{display:grid;justify-items:center;gap:22px}
+.fstack .soc{justify-content:center;margin:0}
+.flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;font:500 15px Inter;list-style:none;margin:0;padding:0}
+.ftools{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
+.smr{flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center}
+.smr a{font-weight:500}
+.smr .ext{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;flex:none}
+.smr img{filter:none!important;opacity:1!important;height:22px}
+
+/* Halal Food Fest tile (logo colours #1781e5 to #fe16bc) */
+.hffband{padding-bottom:0!important}
+.hff{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(20px,3vw,40px);max-width:1180px;margin:0 auto;padding:clamp(22px,3vw,32px) clamp(22px,4vw,44px);border-radius:28px;background:linear-gradient(100deg,#1781e5,#4e58e0 25%,#9230d8 50%,#ca21c9 75%,#fe16bc);color:#fff;text-decoration:none;box-shadow:0 18px 50px rgba(146,48,216,.22);transition:transform .3s,box-shadow .3s}
+.hff:hover{transform:translateY(-3px);box-shadow:0 24px 60px rgba(146,48,216,.3)}
+.hff img{width:clamp(92px,9vw,120px);height:auto}
+.hff-c{text-align:center}
+.hff-k{font:600 13px/1 Inter;letter-spacing:.08em;text-transform:uppercase;opacity:.92}
+.hff h2{color:#fff;font-size:clamp(30px,3.2vw,44px);margin:8px 0 14px}
+.hff h2 b{color:#fff}
+.hff ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.hff li{padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.17);font:500 13.5px/1.2 Inter}
+.hff-cta{background:#fff;color:#6d2bd3;padding:14px 22px;border-radius:999px;font:600 15px/1 Inter;white-space:nowrap}
+.hff:hover .hff-cta .ar{display:inline-block;transform:translateX(3px)}
+@media(max-width:760px){.hff{grid-template-columns:1fr;justify-items:center;text-align:center}.hff li{font-size:13px}}
+
+/* food fest tile inside hero: slim */
+.hero .hff{margin-top:34px;max-width:820px;width:100%;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,2.4vw,26px);padding:14px clamp(16px,2.4vw,24px);border-radius:20px;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.hero .hff img{width:clamp(58px,6vw,72px)}
+.hero .hff h2{font-size:clamp(22px,2.2vw,28px);margin:0 0 9px;text-shadow:none}
+.hero .hff li{font-size:12.5px;padding:5px 10px}
+.hero .hff ul{gap:6px}
+@media(max-width:760px){.hero .hff{grid-template-columns:auto minmax(0,1fr);text-align:left;justify-items:stretch}.hero .hff ul{justify-content:center}}
+</style>
+
+<div class="intro" id="intro" hidden>
+ <svg viewBox="-12 22 270 310" aria-hidden="true">
+  <defs>
+   <linearGradient id="ig" x1="0" y1="30" x2="250" y2="320" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+   <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+   <clipPath id="bagclip"><path fill-rule="evenodd" d="M155.75,36.76C154.17,35.77 153.46,35.55 152.00,35.02C150.54,34.49 148.52,33.92 147.00,33.59C145.48,33.26 144.35,33.11 142.87,33.02C141.39,32.93 139.81,32.86 138.12,33.05C136.43,33.24 135.10,33.49 132.75,34.17C130.40,34.85 127.44,36.35 124.00,37.12C120.56,37.89 115.02,38.19 112.12,38.81C109.22,39.44 108.29,40.09 106.62,40.87C104.95,41.65 103.49,42.57 102.12,43.48C100.75,44.39 99.71,45.15 98.38,46.34C97.05,47.53 95.37,49.24 94.13,50.62C92.89,52.00 92.12,52.79 90.93,54.62C89.74,56.45 88.32,58.29 86.96,61.62C85.60,64.95 83.59,72.15 82.75,74.61C81.91,77.07 82.24,75.85 81.90,76.36C81.56,76.87 81.33,77.29 80.72,77.66C80.11,78.03 79.77,78.41 78.23,78.59C76.69,78.77 73.48,78.43 71.50,78.73C69.52,79.03 71.18,78.22 66.37,80.37C61.56,82.53 47.08,89.44 42.62,91.66C38.16,93.88 40.48,92.91 39.60,93.70C38.73,94.49 37.99,95.32 37.37,96.39C36.75,97.46 36.48,98.10 35.90,100.12C35.32,102.14 37.42,90.35 33.90,108.50C30.38,126.65 19.82,182.79 14.77,209.00C9.72,235.21 6.03,253.89 3.61,265.75C1.19,277.61 0.83,275.63 0.25,280.16C-0.33,284.69 0.02,290.47 0.12,292.92C0.22,295.37 0.46,294.32 0.85,294.88C1.24,295.44 1.48,295.71 2.48,296.25C3.48,296.79 3.53,297.04 6.87,298.11C10.21,299.18 17.81,300.97 22.50,302.68C27.19,304.39 31.65,306.73 35.00,308.37C38.35,310.01 40.27,311.37 42.62,312.54C44.97,313.72 47.45,314.80 49.12,315.42C50.79,316.05 51.49,316.14 52.62,316.29C53.74,316.44 26.22,321.41 55.87,316.33C85.52,311.25 199.90,291.27 230.50,285.83C261.10,280.39 237.58,284.32 239.49,283.71C241.40,283.10 241.27,282.78 241.98,282.19C242.69,281.60 243.24,281.15 243.73,280.18C244.22,279.21 244.80,278.21 244.91,276.37C245.02,274.53 248.14,297.00 244.38,269.12C240.62,241.25 226.22,136.68 222.35,109.12C218.48,81.56 221.54,104.99 221.17,103.75C220.80,102.51 220.55,102.31 220.12,101.67C219.69,101.03 219.47,100.56 218.60,99.94C217.72,99.32 216.37,98.45 214.87,97.94C213.37,97.43 214.60,97.63 209.62,96.88C204.64,96.13 189.49,94.13 185.00,93.44C180.51,92.75 183.33,93.03 182.71,92.75C182.09,92.47 181.65,92.11 181.27,91.74C180.89,91.37 180.65,91.06 180.41,90.52C180.17,89.98 179.99,90.16 179.82,88.49C179.65,86.82 179.64,83.35 179.39,80.50C179.14,77.65 178.81,74.10 178.32,71.37C177.83,68.64 177.10,66.29 176.43,64.12C175.76,61.95 175.28,60.49 174.29,58.37C173.29,56.24 171.79,53.49 170.46,51.37C169.13,49.25 167.80,47.37 166.30,45.64C164.81,43.91 163.25,42.46 161.49,40.98C159.73,39.50 157.33,37.75 155.75,36.76ZM9.23,291.01C9.73,290.34 8.48,290.80 12.00,288.07C15.52,285.34 26.87,277.11 30.37,274.63C33.87,272.15 32.25,273.45 32.99,273.22C33.73,272.99 34.27,273.06 34.80,273.25C35.33,273.44 35.76,273.82 36.20,274.36C36.64,274.90 35.80,272.46 37.44,276.50C39.08,280.54 44.31,294.00 46.03,298.62C47.75,303.25 47.46,302.84 47.74,304.25C48.02,305.66 47.82,306.48 47.70,307.08C47.58,307.68 47.33,307.67 47.02,307.83C46.71,307.99 46.80,308.22 45.84,308.04C44.88,307.86 44.31,308.12 41.25,306.74C38.19,305.36 30.75,301.26 27.50,299.74C24.25,298.22 24.48,298.50 21.75,297.62C19.02,296.74 13.22,295.24 11.14,294.47C9.06,293.70 9.63,293.38 9.27,292.98C8.91,292.58 9.01,292.42 9.00,292.09C8.99,291.76 8.73,291.68 9.23,291.01ZM66.06,89.70C66.71,89.70 67.18,90.02 67.52,90.55C67.86,91.08 68.14,89.98 68.09,92.87C68.04,95.76 69.57,75.22 67.23,107.87C64.89,140.52 56.39,257.42 54.04,288.75C51.69,320.08 53.40,294.44 53.15,295.85C52.90,297.26 52.78,296.92 52.53,297.22C52.28,297.52 52.02,297.72 51.66,297.66C51.30,297.60 50.87,297.47 50.38,296.86C49.89,296.25 50.23,297.58 48.73,294.00C47.23,290.42 42.86,279.50 41.37,275.37C39.88,271.25 40.08,271.14 39.76,269.25C39.44,267.36 36.34,292.54 39.47,264.00C42.60,235.46 55.25,126.17 58.56,98.00C61.87,69.83 58.98,95.84 59.33,95.00C59.68,94.16 59.95,93.70 60.67,92.96C61.39,92.22 62.72,91.12 63.62,90.58C64.52,90.04 65.41,89.70 66.06,89.70ZM108.09,52.94C108.30,53.06 108.45,53.30 108.51,53.56C108.58,53.83 109.16,52.42 108.48,54.53C107.80,56.64 105.53,62.15 104.43,66.24C103.33,70.33 102.45,76.73 101.87,79.08C101.29,81.43 101.35,79.99 100.93,80.33C100.51,80.67 99.97,80.99 99.36,81.13C98.75,81.27 97.99,81.28 97.25,81.19C96.51,81.10 95.60,80.97 94.90,80.57C94.20,80.17 93.42,79.51 93.04,78.81C92.66,78.11 92.54,77.48 92.61,76.37C92.68,75.26 92.90,73.91 93.45,72.12C94.00,70.33 95.04,67.50 95.92,65.62C96.80,63.75 97.67,62.36 98.71,60.87C99.75,59.38 100.98,57.88 102.17,56.65C103.36,55.42 105.01,54.13 105.86,53.50C106.71,52.87 106.91,52.94 107.28,52.85C107.65,52.76 107.89,52.82 108.09,52.94ZM125.75,49.71C126.47,49.28 126.86,49.18 127.50,49.11C128.15,49.04 128.87,49.09 129.62,49.29C130.37,49.49 131.04,49.77 132.00,50.31C132.96,50.85 134.02,51.38 135.37,52.51C136.72,53.64 138.69,55.39 140.08,57.12C141.48,58.85 142.72,60.79 143.74,62.87C144.76,64.95 145.54,67.00 146.21,69.62C146.88,72.25 147.52,76.18 147.75,78.62C147.98,81.06 147.72,83.05 147.60,84.24C147.48,85.43 147.34,85.31 147.04,85.77C146.74,86.23 146.25,86.70 145.78,86.98C145.31,87.26 144.83,87.37 144.24,87.45C143.65,87.53 146.62,87.97 142.25,87.44C137.88,86.91 122.57,84.95 117.99,84.28C113.41,83.61 115.61,83.84 114.78,83.42C113.95,83.00 113.38,82.45 112.98,81.79C112.58,81.14 112.42,80.69 112.38,79.49C112.34,78.29 112.53,76.24 112.76,74.62C112.99,73.00 113.24,71.54 113.74,69.75C114.24,67.96 115.12,65.52 115.75,63.87C116.38,62.22 116.74,61.37 117.54,59.87C118.34,58.37 119.62,56.23 120.56,54.87C121.50,53.51 122.33,52.56 123.19,51.70C124.05,50.84 125.03,50.14 125.75,49.71ZM144.82,44.38C145.25,44.25 146.01,44.19 146.75,44.32C147.49,44.45 148.27,44.70 149.25,45.15C150.23,45.60 151.60,46.34 152.62,47.01C153.64,47.68 154.17,48.03 155.37,49.17C156.57,50.31 158.28,51.73 159.84,53.87C161.40,56.01 163.66,60.03 164.73,61.99C165.80,63.95 165.80,64.18 166.27,65.62C166.74,67.06 167.08,67.95 167.57,70.62C168.06,73.29 168.92,78.81 169.18,81.62C169.44,84.43 169.26,86.24 169.14,87.48C169.02,88.72 168.75,88.65 168.44,89.07C168.13,89.49 167.82,89.78 167.29,90.01C166.76,90.24 166.19,90.44 165.24,90.44C164.30,90.44 162.56,90.28 161.62,90.03C160.69,89.78 160.16,89.42 159.63,88.97C159.10,88.52 158.72,87.93 158.44,87.35C158.16,86.77 158.12,87.30 157.97,85.49C157.82,83.68 157.96,79.80 157.52,76.49C157.08,73.18 156.06,68.35 155.35,65.62C154.64,62.89 154.03,61.85 153.24,60.12C152.46,58.39 152.12,57.57 150.64,55.24C149.16,52.91 145.43,47.85 144.35,46.16C143.27,44.47 144.10,45.40 144.18,45.10C144.26,44.80 144.39,44.51 144.82,44.38Z"/></clipPath>
+   <mask id="cut" maskUnits="userSpaceOnUse" x="-20" y="0" width="300" height="360"><rect x="-20" y="0" width="300" height="360" fill="#fff"/><path class="i-cres" fill="#000" d="M193.87,143.88A72.73,72.73 0 1 0 219.34,217.15A56.9,56.9 0 1 1 193.87,143.88Z"/><path class="i-star" fill="#000" d="M177.40,161.90L185.63,179.57L204.98,181.94L190.71,195.23L194.45,214.36L177.40,204.90L160.35,214.36L164.09,195.23L149.82,181.94L169.17,179.57Z"/></mask>
+  </defs>
+  <g class="i-bag">
+   <path class="i-out" pathLength="1" fill-rule="evenodd" d="M155.75,36.76C154.17,35.77 153.46,35.55 152.00,35.02C150.54,34.49 148.52,33.92 147.00,33.59C145.48,33.26 144.35,33.11 142.87,33.02C141.39,32.93 139.81,32.86 138.12,33.05C136.43,33.24 135.10,33.49 132.75,34.17C130.40,34.85 127.44,36.35 124.00,37.12C120.56,37.89 115.02,38.19 112.12,38.81C109.22,39.44 108.29,40.09 106.62,40.87C104.95,41.65 103.49,42.57 102.12,43.48C100.75,44.39 99.71,45.15 98.38,46.34C97.05,47.53 95.37,49.24 94.13,50.62C92.89,52.00 92.12,52.79 90.93,54.62C89.74,56.45 88.32,58.29 86.96,61.62C85.60,64.95 83.59,72.15 82.75,74.61C81.91,77.07 82.24,75.85 81.90,76.36C81.56,76.87 81.33,77.29 80.72,77.66C80.11,78.03 79.77,78.41 78.23,78.59C76.69,78.77 73.48,78.43 71.50,78.73C69.52,79.03 71.18,78.22 66.37,80.37C61.56,82.53 47.08,89.44 42.62,91.66C38.16,93.88 40.48,92.91 39.60,93.70C38.73,94.49 37.99,95.32 37.37,96.39C36.75,97.46 36.48,98.10 35.90,100.12C35.32,102.14 37.42,90.35 33.90,108.50C30.38,126.65 19.82,182.79 14.77,209.00C9.72,235.21 6.03,253.89 3.61,265.75C1.19,277.61 0.83,275.63 0.25,280.16C-0.33,284.69 0.02,290.47 0.12,292.92C0.22,295.37 0.46,294.32 0.85,294.88C1.24,295.44 1.48,295.71 2.48,296.25C3.48,296.79 3.53,297.04 6.87,298.11C10.21,299.18 17.81,300.97 22.50,302.68C27.19,304.39 31.65,306.73 35.00,308.37C38.35,310.01 40.27,311.37 42.62,312.54C44.97,313.72 47.45,314.80 49.12,315.42C50.79,316.05 51.49,316.14 52.62,316.29C53.74,316.44 26.22,321.41 55.87,316.33C85.52,311.25 199.90,291.27 230.50,285.83C261.10,280.39 237.58,284.32 239.49,283.71C241.40,283.10 241.27,282.78 241.98,282.19C242.69,281.60 243.24,281.15 243.73,280.18C244.22,279.21 244.80,278.21 244.91,276.37C245.02,274.53 248.14,297.00 244.38,269.12C240.62,241.25 226.22,136.68 222.35,109.12C218.48,81.56 221.54,104.99 221.17,103.75C220.80,102.51 220.55,102.31 220.12,101.67C219.69,101.03 219.47,100.56 218.60,99.94C217.72,99.32 216.37,98.45 214.87,97.94C213.37,97.43 214.60,97.63 209.62,96.88C204.64,96.13 189.49,94.13 185.00,93.44C180.51,92.75 183.33,93.03 182.71,92.75C182.09,92.47 181.65,92.11 181.27,91.74C180.89,91.37 180.65,91.06 180.41,90.52C180.17,89.98 179.99,90.16 179.82,88.49C179.65,86.82 179.64,83.35 179.39,80.50C179.14,77.65 178.81,74.10 178.32,71.37C177.83,68.64 177.10,66.29 176.43,64.12C175.76,61.95 175.28,60.49 174.29,58.37C173.29,56.24 171.79,53.49 170.46,51.37C169.13,49.25 167.80,47.37 166.30,45.64C164.81,43.91 163.25,42.46 161.49,40.98C159.73,39.50 157.33,37.75 155.75,36.76ZM9.23,291.01C9.73,290.34 8.48,290.80 12.00,288.07C15.52,285.34 26.87,277.11 30.37,274.63C33.87,272.15 32.25,273.45 32.99,273.22C33.73,272.99 34.27,273.06 34.80,273.25C35.33,273.44 35.76,273.82 36.20,274.36C36.64,274.90 35.80,272.46 37.44,276.50C39.08,280.54 44.31,294.00 46.03,298.62C47.75,303.25 47.46,302.84 47.74,304.25C48.02,305.66 47.82,306.48 47.70,307.08C47.58,307.68 47.33,307.67 47.02,307.83C46.71,307.99 46.80,308.22 45.84,308.04C44.88,307.86 44.31,308.12 41.25,306.74C38.19,305.36 30.75,301.26 27.50,299.74C24.25,298.22 24.48,298.50 21.75,297.62C19.02,296.74 13.22,295.24 11.14,294.47C9.06,293.70 9.63,293.38 9.27,292.98C8.91,292.58 9.01,292.42 9.00,292.09C8.99,291.76 8.73,291.68 9.23,291.01ZM66.06,89.70C66.71,89.70 67.18,90.02 67.52,90.55C67.86,91.08 68.14,89.98 68.09,92.87C68.04,95.76 69.57,75.22 67.23,107.87C64.89,140.52 56.39,257.42 54.04,288.75C51.69,320.08 53.40,294.44 53.15,295.85C52.90,297.26 52.78,296.92 52.53,297.22C52.28,297.52 52.02,297.72 51.66,297.66C51.30,297.60 50.87,297.47 50.38,296.86C49.89,296.25 50.23,297.58 48.73,294.00C47.23,290.42 42.86,279.50 41.37,275.37C39.88,271.25 40.08,271.14 39.76,269.25C39.44,267.36 36.34,292.54 39.47,264.00C42.60,235.46 55.25,126.17 58.56,98.00C61.87,69.83 58.98,95.84 59.33,95.00C59.68,94.16 59.95,93.70 60.67,92.96C61.39,92.22 62.72,91.12 63.62,90.58C64.52,90.04 65.41,89.70 66.06,89.70ZM108.09,52.94C108.30,53.06 108.45,53.30 108.51,53.56C108.58,53.83 109.16,52.42 108.48,54.53C107.80,56.64 105.53,62.15 104.43,66.24C103.33,70.33 102.45,76.73 101.87,79.08C101.29,81.43 101.35,79.99 100.93,80.33C100.51,80.67 99.97,80.99 99.36,81.13C98.75,81.27 97.99,81.28 97.25,81.19C96.51,81.10 95.60,80.97 94.90,80.57C94.20,80.17 93.42,79.51 93.04,78.81C92.66,78.11 92.54,77.48 92.61,76.37C92.68,75.26 92.90,73.91 93.45,72.12C94.00,70.33 95.04,67.50 95.92,65.62C96.80,63.75 97.67,62.36 98.71,60.87C99.75,59.38 100.98,57.88 102.17,56.65C103.36,55.42 105.01,54.13 105.86,53.50C106.71,52.87 106.91,52.94 107.28,52.85C107.65,52.76 107.89,52.82 108.09,52.94ZM125.75,49.71C126.47,49.28 126.86,49.18 127.50,49.11C128.15,49.04 128.87,49.09 129.62,49.29C130.37,49.49 131.04,49.77 132.00,50.31C132.96,50.85 134.02,51.38 135.37,52.51C136.72,53.64 138.69,55.39 140.08,57.12C141.48,58.85 142.72,60.79 143.74,62.87C144.76,64.95 145.54,67.00 146.21,69.62C146.88,72.25 147.52,76.18 147.75,78.62C147.98,81.06 147.72,83.05 147.60,84.24C147.48,85.43 147.34,85.31 147.04,85.77C146.74,86.23 146.25,86.70 145.78,86.98C145.31,87.26 144.83,87.37 144.24,87.45C143.65,87.53 146.62,87.97 142.25,87.44C137.88,86.91 122.57,84.95 117.99,84.28C113.41,83.61 115.61,83.84 114.78,83.42C113.95,83.00 113.38,82.45 112.98,81.79C112.58,81.14 112.42,80.69 112.38,79.49C112.34,78.29 112.53,76.24 112.76,74.62C112.99,73.00 113.24,71.54 113.74,69.75C114.24,67.96 115.12,65.52 115.75,63.87C116.38,62.22 116.74,61.37 117.54,59.87C118.34,58.37 119.62,56.23 120.56,54.87C121.50,53.51 122.33,52.56 123.19,51.70C124.05,50.84 125.03,50.14 125.75,49.71ZM144.82,44.38C145.25,44.25 146.01,44.19 146.75,44.32C147.49,44.45 148.27,44.70 149.25,45.15C150.23,45.60 151.60,46.34 152.62,47.01C153.64,47.68 154.17,48.03 155.37,49.17C156.57,50.31 158.28,51.73 159.84,53.87C161.40,56.01 163.66,60.03 164.73,61.99C165.80,63.95 165.80,64.18 166.27,65.62C166.74,67.06 167.08,67.95 167.57,70.62C168.06,73.29 168.92,78.81 169.18,81.62C169.44,84.43 169.26,86.24 169.14,87.48C169.02,88.72 168.75,88.65 168.44,89.07C168.13,89.49 167.82,89.78 167.29,90.01C166.76,90.24 166.19,90.44 165.24,90.44C164.30,90.44 162.56,90.28 161.62,90.03C160.69,89.78 160.16,89.42 159.63,88.97C159.10,88.52 158.72,87.93 158.44,87.35C158.16,86.77 158.12,87.30 157.97,85.49C157.82,83.68 157.96,79.80 157.52,76.49C157.08,73.18 156.06,68.35 155.35,65.62C154.64,62.89 154.03,61.85 153.24,60.12C152.46,58.39 152.12,57.57 150.64,55.24C149.16,52.91 145.43,47.85 144.35,46.16C143.27,44.47 144.10,45.40 144.18,45.10C144.26,44.80 144.39,44.51 144.82,44.38Z"/>
+   <g mask="url(#cut)" clip-path="url(#bagclip)">
+    <rect class="i-fill" x="-20" y="20" width="300" height="320" fill="url(#ig)"/>
+    <rect class="i-glint" x="-40" y="20" width="70" height="320" fill="url(#gl)" transform="skewX(-18)"/>
+   </g>
+  </g>
+ </svg>
+</div>
+
+<header class="hdr" id="hdr">
+ <div class="in">
+  <a class="brand" href="#home" aria-label="Halal Shopping Expo home"><img class="on-light" src="assets/hse-logo-gradient.svg" alt="Halal Shopping Expo"><img class="on-dark" src="assets/hse-logo-white.svg" alt="Halal Shopping Expo"></a>
+  <nav class="nav" aria-label="Main">
+   <a href="#about">About</a><a href="#events">Events</a><a href="#exhibit">Exhibit</a><a href="#sponsor">Sponsor</a><a href="#gallery">Gallery</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="btn pri cta" href="#events">Register interest</a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+ </div>
+ <div class="prog" id="prog"></div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+ <div class="top"><img src="assets/hse-logo-white.svg" alt="Halal Shopping Expo"><button class="burger" style="display:block;color:#fff" id="close" aria-label="Close menu"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <div class="tiles">
+  <a href="#events">Register interest<small>Hear about the next event first</small></a>
+  <a href="#exhibit">Exhibit with us<small>Register interest for future events</small></a>
+  <a href="#sponsor">Sponsor<small>Headline, event and media partners</small></a>
+  <a href="#gallery">Gallery<small>Photos from past expos</small></a>
+ </div>
+ <nav aria-label="Mobile"><a href="#home">Home</a><a href="#about">About</a><a href="#events">Events</a><a href="#exhibit">Exhibit</a><a href="#sponsor">Sponsor</a><a href="#gallery">Gallery</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+</div>
+
+<main id="main">
+
+<!-- HOME -->
+<section data-page="home" data-title="Home">
+ <div class="hero" id="hero">
+  <video class="hbg" id="heroVid" src="assets/hero.mp4" poster="assets/hero-poster.webp" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="hshade"></div>
+  <div class="hin">
+   <h1>Halal brands,<br><b>in person.</b></h1>
+   <p class="lede">We host shopping expos and events where halal businesses showcase their products and services to the communities they serve.</p>
+   <div class="row">
+    <a class="btn light" href="#events">Register your interest <span class="ar">→</span></a>
+   </div>
+   <a class="hff" href="#events" aria-label="Halal Food Fest Luton, coming summer 2027">
+    <img src="assets/hff/hff-logo-white.svg" alt="Halal Food Fest Luton">
+    <div class="hff-c">
+     <h2>Coming <b>Summer 2027</b></h2>
+     <ul><li>Kids zone</li><li>Fun fair</li><li>Activities</li><li>Live stage entertainment</li><li>100+ businesses</li><li>Challenges</li></ul>
+    </div>
+   </a>
+  </div>
+  <a class="cue" href="#more" aria-label="Scroll down"><span></span></a>
+ </div>
+<div id="more"></div>
+ <div class="band deep"><div class="wrap">
+  <div class="figs">
+   <div class="fig rule rv"><b data-count="2">2</b><span>Expos held so far</span></div>
+   <div class="fig rule rv"><b data-count="40" data-suffix="+">40+</b><span>Vendor categories, from modest fashion to street food</span></div>
+   <div class="fig rule rv"><b data-count="2200" data-prefix="£">£2,200</b><span>Raised for families in Gaza with Islamic Relief UK</span></div>
+  </div>
+ </div></div>
+
+ <div class="band"><div class="wrap">
+  <div class="rv head"><span class="label">What we do</span><h2>Bringing halal business <b>off the screen</b></h2></div>
+  <div class="cols3 do">
+   <div class="rule rv" style="padding-bottom:26px"><h3>Shopping expos</h3><p>Curated halls of independent halal brands: modest fashion, jewellery, skincare, fragrance, books, gifts and food to take home.</p></div>
+   <div class="rule rv" style="padding-bottom:26px"><h3>Food festivals</h3><p>Halal street food, desserts and drinks, cooked fresh, with a dedicated food festival planned for Luton.</p></div>
+   <div class="rule rv" style="padding-bottom:26px"><h3>A stage for small brands</h3><p>An affordable way for halal businesses to meet customers face to face, with marketing that runs well before the doors open.</p></div>
+  </div>
+ </div></div>
+
+ <div class="band tint"><div class="wrap">
+  <div class="head"><span class="label">Gallery</span><h2>Moments from <b>our events</b></h2><p class="lede">Shared by our team and the brands who exhibited.</p></div>
+  <div class="gal homegal" id="homeGal"></div>
+  <div class="row" style="margin-top:28px"><a class="btn pri" href="#gallery">View full gallery <span class="ar">→</span></a></div>
+ </div></div>
+
+ <div class="band deep"><div class="wrap next">
+  <div><span class="label">What's next</span><h2>More cities. <b>A food festival.</b> Be first to know.</h2><p class="lede">We're planning expos across the UK and a large halal food festival in Luton. Leave your details and we'll tell you as soon as dates and locations are set.</p></div>
+  <div class="formcard">
+   <form id="nfForm" data-kind="Event updates" novalidate>
+    <label>Name<input id="n_name" name="Name" required autocomplete="name"></label>
+    <label>Email<input id="n_email" name="Email" type="email" required autocomplete="email"></label>
+    <label>Town or city<input id="n_city" name="Town or city" autocomplete="address-level2"></label>
+    <button class="btn light" type="submit">Keep me posted <span class="ar">→</span></button>
+   </form>
+   <div id="nfOut"></div>
+  </div>
+ </div></div>
+
+ <div class="band logoband" style="padding-block:clamp(40px,5vw,72px)"><div class="wrap">
+  <span class="label">Partners we've worked with. Select a logo to read more.</span>
+  <div class="logos" id="logos"><div class="track" id="track"></div></div>
+ </div></div>
+
+ <div class="band tint"><div class="wrap split">
+  <div><h2>Have a halal brand? <b>Exhibit with us.</b></h2></div>
+  <div><p class="lede">Register your interest once and we'll contact you about future expos and the food festival, with stall options and prices for each event.</p><div class="row"><a class="btn pri" href="#exhibit">Register to exhibit <span class="ar">→</span></a><a class="link" href="#sponsor" style="margin-left:10px">Sponsorship</a></div></div>
+ </div></div>
+</section>
+
+<!-- ABOUT -->
+<section data-page="about" data-title="About">
+ <div class="band ph"><div class="wrap"><div class="crumb"><a href="#home">← Home</a><span>/</span><span>About</span></div><div class="grid"><h1>Why we <b>exist</b></h1><p class="lede">Halal brands are everywhere online. We give them, and their customers, a place to meet.</p></div></div></div>
+ <div class="band"><div class="wrap split rev">
+  <div>
+   <p class="lede" style="color:var(--ink)">Thousands of independent halal businesses sell through Instagram and TikTok, yet few ever meet their customers in person. Markets and trade fairs rarely cater for them, and when they do, a stall can cost more than a small brand makes in a day.</p>
+   <p class="muted">Halal Shopping Expo was set up to change that. We build events where halal brands can trade affordably, where families can spend a whole day shopping, eating and meeting people, and where every stall holder knows the audience is there for them.</p>
+   <p class="muted">Our first two expos took place in Luton. Next, we're taking the format to more cities and launching a dedicated halal food festival.</p>
+  </div>
+  <img src="assets/ig/drone-outdoor.webp" alt="The outdoor food area from above" style="border-radius:24px;width:100%;aspect-ratio:4/5;object-fit:cover">
+ </div></div>
+ <div class="band tint"><div class="wrap">
+  <span class="label">What we believe</span>
+  <div class="cols3" style="margin-top:10px">
+   <div class="rule"><h3>Affordable for small brands</h3><p class="muted">First-time sellers should be able to stand next to established names.</p></div>
+   <div class="rule"><h3>A day out, not just a market</h3><p class="muted">Food, activities and space to linger, so families come and stay.</p></div>
+   <div class="rule"><h3>Giving back</h3><p class="muted">Every event makes room for a charity partner. In Luton, visitors raised £2,200 for Gaza with Islamic Relief UK.</p></div>
+  </div>
+ </div></div>
+ <div class="band"><div class="wrap split">
+  <div><h2>Seen around <b>town</b></h2><p class="lede">Every event comes with its own campaign: street signage, shopping-centre screens, radio and local press.</p></div>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px"><img src="assets/ig/luton-today.webp" alt="Luton Today article about the expo" style="border-radius:16px;aspect-ratio:3/4;object-fit:cover;object-position:top;width:100%"><img src="assets/ig/mall-screen.webp" alt="Expo advert on a shopping-centre screen" style="border-radius:16px;aspect-ratio:3/4;object-fit:cover;width:100%"><img src="assets/ig/tower-banner.webp" alt="Expo banner on a town-centre building" style="border-radius:16px;aspect-ratio:3/4;object-fit:cover;width:100%"></div>
+ </div></div>
+</section>
+
+<!-- EVENTS -->
+<section data-page="events" data-title="Events">
+ <div class="band ph"><div class="wrap"><div class="crumb"><a href="#home">← Home</a><span>/</span><span>Events</span></div><div class="grid"><h1>Our <b>events</b></h1><p class="lede">New dates and cities are announced here and on Instagram first. Register your interest and we'll let you know.</p></div></div></div>
+ <div class="band deep"><div class="wrap next">
+  <div><span class="label">Coming up</span><h2>Expos in new cities and a <b>halal food festival</b></h2><p class="lede">Dates and venues are being confirmed. Some events are free to enter and some may have a small ticket charge; each event's details will be listed here.</p></div>
+  <div class="formcard">
+   <form id="vfForm" data-kind="Visitor interest" novalidate>
+    <div class="fgrid">
+     <label>Name<input id="v_name" name="Name" required autocomplete="name"></label>
+     <label>Email<input id="v_email" name="Email" type="email" required autocomplete="email"></label>
+    </div>
+    <label>Town or city<input id="v_city" name="Town or city" autocomplete="address-level2"></label>
+    <fieldset><legend>I'm interested in</legend><div class="choice"><label><input type="checkbox" name="Interested in" value="Shopping expos" checked>Shopping expos</label><label><input type="checkbox" name="Interested in" value="Food festival" checked>Food festival</label></div></fieldset>
+    <label style="display:flex;gap:10px;font-weight:400"><input type="checkbox" required name="Consent" value="Yes" style="width:auto;accent-color:#5cc163">Email me about Halal Shopping Expo events. I can unsubscribe any time.</label>
+    <button class="btn light" type="submit">Register interest <span class="ar">→</span></button>
+   </form>
+   <div id="vfOut"></div>
+  </div>
+ </div></div>
+ <div class="band"><div class="wrap"><div class="head"><span class="label">Gallery</span><h2>From our <b>events</b></h2></div><div class="gal homegal" id="evGal"></div><div class="row" style="margin-top:28px"><a class="btn pri" href="#gallery">View full gallery <span class="ar">→</span></a></div></div></div>
+</section>
+
+<!-- EXHIBIT -->
+<section data-page="exhibit" data-title="Exhibit">
+ <div class="band ph"><div class="wrap"><div class="crumb"><a href="#home">← Home</a><span>/</span><span>Exhibit</span></div><div class="grid"><h1>Exhibit <b>with us</b></h1><p class="lede">Register your interest for future events. We'll contact you with stall options and prices for each one.</p></div></div></div>
+ <div class="band"><div class="wrap split">
+  <div><span class="label">Why exhibit</span><h2>Built for <b>halal brands</b></h2></div>
+  <div class="reasons">
+   <div><h3>An audience that came for you</h3><p>Every visitor is there for halal shopping, so you're not competing with the high street for attention.</p></div>
+   <div><h3>Priced for small businesses</h3><p>Stall options suit first-time sellers as well as established brands.</p></div>
+   <div><h3>Marketing before the doors open</h3><p>Street signage, screens, radio, press and a social post introducing each exhibitor.</p></div>
+   <div><h3>Retail or food</h3><p>Indoor retail stalls, and outdoor pitches for hot food, desserts and drinks.</p></div>
+  </div>
+ </div></div>
+ <div class="band tint"><div class="wrap split">
+  <div>
+   <h2>Register your <b>interest</b></h2>
+   <p class="lede">Three short steps. Registering doesn't guarantee a space; our team contacts successful applicants for each event.</p>
+   <img src="assets/ev/obsession-jewels.webp" alt="Jewellery stall at the expo" style="border-radius:22px;width:100%;aspect-ratio:4/3;object-fit:cover;margin-top:16px" loading="lazy">
+  </div>
+  <div class="formcard">
+   <div class="steps" id="exSteps"><span class="on"></span><span></span><span></span></div>
+   <p class="small muted" id="exStepLbl" style="margin:0">Step 1 of 3: About you</p>
+   <form id="exForm" data-kind="Exhibitor interest" novalidate>
+    <div class="step" data-step="1">
+     <div class="fgrid">
+      <label>Name<input id="e_name" name="Name" required autocomplete="name"></label>
+      <label>Email<input id="e_email" name="Email" type="email" required autocomplete="email"></label>
+      <label>Phone<input id="e_phone" name="Phone" type="tel" required autocomplete="tel"></label>
+      <label>Business name<input id="e_biz" name="Business name" required autocomplete="organization"></label>
+     </div>
+     <label style="margin-top:18px">Where are you based?<input id="e_city" name="Based in" autocomplete="address-level2"></label>
+    </div>
+    <div class="step" data-step="2" hidden>
+     <div class="fgrid">
+      <label>Website <span class="opt">(optional)</span><input id="e_web" name="Website" type="url"></label>
+      <label>Main social handle<input id="e_soc1" name="Primary social" required placeholder="@yourbrand"></label>
+      <label>Second social <span class="opt">(optional)</span><input id="e_soc2" name="Secondary social"></label>
+      <label>Category<select id="e_cat" name="Category" required><option value="">Choose one</option><option>Modest fashion</option><option>Menswear and streetwear</option><option>Jewellery and accessories</option><option>Beauty and skincare</option><option>Fragrance and oud</option><option>Health and wellness</option><option>Food to take home</option><option>Hot food</option><option>Desserts and drinks</option><option>Books and education</option><option>Gifts and homeware</option><option>Kids</option><option>Services</option><option>Other</option></select></label>
+     </div>
+     <label style="margin-top:18px">What will you exhibit?<textarea id="e_what" name="Products or services" required></textarea></label>
+    </div>
+    <div class="step" data-step="3" hidden>
+     <fieldset><legend>Which events interest you?</legend><div class="choice"><label><input type="checkbox" name="Events" value="Shopping expos" checked>Shopping expos</label><label><input type="checkbox" name="Events" value="Food festival">Food festival</label><label><input type="checkbox" name="Events" value="Events in other cities">Other cities</label></div></fieldset>
+     <fieldset style="margin-top:16px"><legend>Stall type</legend><div class="choice"><label><input type="radio" name="Stall" value="Retail" checked>Retail</label><label><input type="radio" name="Stall" value="Food">Food</label><label><input type="radio" name="Stall" value="Not sure">Not sure</label></div></fieldset>
+     <fieldset style="margin-top:16px"><legend>Exhibited at similar events before?</legend><div class="choice"><label><input type="radio" name="Exhibited before" value="Yes">Yes</label><label><input type="radio" name="Exhibited before" value="No" checked>No</label></div></fieldset>
+     <label style="margin-top:16px">Main goal<select id="e_goal" name="Main goal"><option>Sales on the day</option><option>Brand awareness</option><option>Launching a new product</option><option>Finding stockists or partners</option><option>Growing my social following</option></select></label>
+     <label style="margin-top:16px">Anything else? <span class="opt">(optional)</span><textarea id="e_more" name="Notes"></textarea></label>
+    </div>
+    <div class="row"><button class="btn line" type="button" id="exBack" hidden>Back</button><button class="btn pri" type="button" id="exNext">Continue <span class="ar">→</span></button><button class="btn grad" type="submit" id="exSubmit" hidden>Register interest</button></div>
+   </form>
+   <div id="exOut"></div>
+  </div>
+ </div></div>
+ <div class="band"><div class="wrap split">
+  <div><span class="label">Past exhibitors</span><h2>Brands who've <b>joined us</b></h2><p class="muted">Select a name to visit their Instagram.</p></div>
+  <div class="wall" id="wall"></div>
+ </div></div>
+</section>
+
+<!-- SPONSOR -->
+<section data-page="sponsor" data-title="Sponsor">
+ <div class="band ph"><div class="wrap"><div class="crumb"><a href="#home">← Home</a><span>/</span><span>Sponsor</span></div><div class="grid"><h1>Partner <b>with us</b></h1><p class="lede">Put your brand in front of every visitor, and in front of each host town through the campaign that runs before every event.</p></div></div></div>
+ <div class="band"><div class="wrap">
+  <div class="headline rv">
+   <div class="c">
+    <span class="label">Most visible</span>
+    <h2 style="font-size:clamp(34px,4vw,54px)">Headline <b>partner</b></h2>
+    <p style="color:#b5d3c8;max-width:46ch">One brand presents the event. Your name sits beside ours on everything we make.</p>
+    <ul><li>"In partnership with" billing on all posters, screens, banners and social posts</li><li>Prime stand at the entrance</li><li>Named in radio and press coverage</li><li>Dedicated content before and after the event</li><li>First option on future events and cities</li></ul>
+    <a class="btn light" href="#sponsor-form" data-pkg="Headline partner">Enquire about headline <span class="ar">→</span></a>
+   </div>
+   <img src="assets/ev/hall-overview.webp" alt="The main hall at a Halal Shopping Expo" loading="lazy">
+  </div>
+  <div class="tiers">
+   <div class="tier rv"><h3>Event partner</h3><p class="muted">Present a zone, such as the food festival or the family area.</p><ul><li>Zone naming and signage</li><li>Logo across the campaign</li><li>Stand inside your zone</li></ul><a class="link" href="#sponsor-form" data-pkg="Event partner">Enquire</a></div>
+   <div class="tier rv"><h3>Media partner</h3><p class="muted">For radio, press and creators who help spread the word.</p><ul><li>Logo on posters and posts</li><li>On-site presence and interviews</li><li>Exclusive content access</li></ul><a class="link" href="#sponsor-form" data-pkg="Media partner">Enquire</a></div>
+   <div class="tier rv"><h3>Giveaway partner</h3><p class="muted">Donate a prize to an event giveaway.</p><ul><li>Logo on the giveaway campaign</li><li>Shout-out on the day</li><li>Tagged in every giveaway post</li></ul><a class="link" href="#sponsor-form" data-pkg="Giveaway partner">Enquire</a></div>
+  </div>
+  <p class="muted small" style="margin-top:30px">Every package is tailored to the event; prices are shared on enquiry.</p>
+ </div></div>
+ <div class="band logoband tint" style="padding-block:clamp(44px,5vw,80px)"><div class="wrap">
+  <span class="label">Partners we've worked with. Select a logo to read more.</span>
+  <div class="logos" id="logos2"><div class="track" id="track2"></div></div>
+ </div></div>
+ <div class="band" id="sponsor-form"><div class="wrap split">
+  <div><h2>Start a <b>conversation</b></h2><p class="lede">Tell us about your brand and what you'd like to achieve.</p><p>Or email <a href="mailto:info@halalshoppingexpo.co.uk">info@halalshoppingexpo.co.uk</a></p></div>
+  <div class="formcard">
+   <form id="spForm" data-kind="Sponsorship enquiry" novalidate>
+    <div class="fgrid">
+     <label>Name<input id="s_name" name="Name" required></label>
+     <label>Company<input id="s_co" name="Company" required></label>
+     <label>Email<input id="s_email" name="Email" type="email" required></label>
+     <label>Phone <span class="opt">(optional)</span><input id="s_phone" name="Phone" type="tel"></label>
+    </div>
+    <label>Interested in<select id="s_pkg" name="Package"><option>Headline partner</option><option>Event partner</option><option>Media partner</option><option>Giveaway partner</option><option>Not sure yet</option></select></label>
+    <label>What would you like to achieve?<textarea id="s_msg" name="Message" required></textarea></label>
+    <button class="btn pri" type="submit">Prepare enquiry <span class="ar">→</span></button>
+   </form>
+   <div id="spOut"></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- GALLERY -->
+<section data-page="gallery" data-title="Gallery">
+ <div class="band ph"><div class="wrap"><div class="crumb"><a href="#home">← Home</a><span>/</span><span>Gallery</span></div><div class="grid"><h1><b>Gallery</b></h1><p class="lede">Moments from our events, shared by our team and the brands who exhibited.</p></div></div></div>
+ <div class="band"><div class="wrap">
+  <div class="filters" id="filters" role="toolbar" aria-label="Filter photos"></div>
+  <div class="gal" id="gal"></div>
+  <p class="muted small">More on Instagram at <a href="https://www.instagram.com/halalshoppingexpo/">@halalshoppingexpo</a>.</p>
+ </div></div>
+</section>
+
+<!-- FAQ -->
+<section data-page="faq" data-title="FAQ">
+ <div class="band ph"><div class="wrap"><div class="crumb"><a href="#home">← Home</a><span>/</span><span>FAQ</span></div><div class="grid"><h1>Questions, <b>answered</b></h1><label>Search<input id="faqQ" type="search" placeholder="Try tickets, stalls, food"></label></div></div></div>
+ <div class="band"><div class="wrap split">
+  <div><p class="muted">Each event has its own details, such as venue, times, parking and entry. These are shared on the events page and Instagram once confirmed.</p><p class="muted">Can't find your answer? <a href="#contact">Send us a message</a>.</p></div>
+  <div class="faq" id="faqList"></div>
+ </div></div>
+</section>
+
+<!-- CONTACT -->
+<section data-page="contact" data-title="Contact">
+ <div class="band ph"><div class="wrap"><div class="crumb"><a href="#home">← Home</a><span>/</span><span>Contact</span></div><div class="grid"><h1>Get in <b>touch</b></h1><p class="lede">Questions about visiting, exhibiting or partnering. Instagram is usually the quickest way to reach us.</p></div></div></div>
+ <div class="band"><div class="wrap split">
+  <div>
+   <div class="rule" style="padding-bottom:22px"><span class="label">Email</span><a class="link" href="mailto:info@halalshoppingexpo.co.uk">info@halalshoppingexpo.co.uk</a></div>
+   <div class="rule" style="padding-bottom:22px"><span class="label">Instagram</span><a class="link" href="https://www.instagram.com/halalshoppingexpo/">@halalshoppingexpo</a></div>
+   <div class="rule" style="padding-bottom:22px"><span class="label">TikTok</span><a class="link" href="https://www.tiktok.com/@halalshoppingexpo">@halalshoppingexpo</a></div>
+   <div class="rule"><span class="label">Facebook</span><a class="link" href="https://www.facebook.com/people/Luton-Halal-Shopping-Exhibition/61574927570069/">Halal Shopping Expo</a></div>
+  </div>
+  <div class="formcard">
+   <form id="ctForm" data-kind="Website message" novalidate>
+    <div class="fgrid">
+     <label>Name<input id="c_name" name="Name" required></label>
+     <label>Email<input id="c_email" name="Email" type="email" required></label>
+    </div>
+    <label>Topic<select id="c_topic" name="Topic"><option>Visiting an event</option><option>Exhibiting</option><option>Sponsorship</option><option>Press</option><option>Something else</option></select></label>
+    <label>Message<textarea id="c_msg" name="Message" required></textarea></label>
+    <button class="btn pri" type="submit">Prepare message <span class="ar">→</span></button>
+   </form>
+   <div id="ctOut"></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- PRIVACY -->
+<section data-page="privacy" data-title="Privacy">
+ <div class="band ph"><div class="wrap"><div class="crumb"><a href="#home">← Home</a><span>/</span><span>Privacy</span></div><h1>Privacy <b>notice</b></h1></div></div>
+ <div class="band"><div class="wrap" style="max-width:900px">
+  <p class="lede">Halal Shopping Expo collects only what it needs to run events and reply to you. We never sell your details.</p>
+  <div class="table"><table>
+   <thead><tr><th>What we collect</th><th>Why</th><th>Lawful basis</th><th>Kept for</th></tr></thead>
+   <tbody>
+    <tr><td>Event updates sign-ups</td><td>Tell you about new events</td><td>Consent</td><td>Until you unsubscribe</td></tr>
+    <tr><td>Exhibitor registrations</td><td>Assess and allocate stalls</td><td>Steps before a contract</td><td>2 years</td></tr>
+    <tr><td>Sponsor enquiries</td><td>Discuss partnerships</td><td>Legitimate interests</td><td>2 years</td></tr>
+    <tr><td>Contact messages</td><td>Reply to you</td><td>Legitimate interests</td><td>12 months</td></tr>
+   </tbody>
+  </table></div>
+  <p style="margin-top:20px">To see, correct or delete your data, email <a href="mailto:info@halalshoppingexpo.co.uk">info@halalshoppingexpo.co.uk</a>. You can also complain to the Information Commissioner's Office at ico.org.uk.</p>
+ </div></div>
+</section>
+
+<div class="band" id="explore" hidden style="padding-top:0"><div class="wrap"><span class="label">Keep exploring</span><div class="explore" id="exploreRow"></div></div></div>
+</main>
+
+<footer class="band">
+ <div class="wrap fstack">
+  <img src="assets/hse-logo-white.svg" alt="Halal Shopping Expo" style="height:64px;width:auto">
+  <p style="max-width:46ch;margin:0">Shopping expos and events where halal businesses showcase their products and services.</p>
+  <div class="soc">
+     <a href="https://www.instagram.com/halalshoppingexpo/" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2A3.2 3.2 0 1112 8.8a3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 2.2c-2.7 0-3 0-4 .1-3.6.2-5.6 2.2-5.8 5.8C2.1 9 2.1 9.3 2.1 12s0 3 .1 4c.2 3.6 2.2 5.6 5.8 5.8 1 .1 1.3.1 4 .1s3 0 4-.1c3.6-.2 5.6-2.2 5.8-5.8.1-1 .1-1.3.1-4s0-3-.1-4C21.6 4.4 19.6 2.4 16 2.2c-1-.1-1.3-.1-4-.1zm0 1.8c2.6 0 2.9 0 3.9.1 2.6.1 3.9 1.4 4 4 .1 1 .1 1.3.1 3.9s0 2.9-.1 3.9c-.1 2.6-1.4 3.9-4 4-1 .1-1.3.1-3.9.1s-2.9 0-3.9-.1c-2.6-.1-3.9-1.4-4-4C4 14.9 4 14.6 4 12s0-2.9.1-3.9c.1-2.6 1.4-3.9 4-4C9.1 4 9.4 4 12 4z"/></svg></a>
+     <a href="https://www.tiktok.com/@halalshoppingexpo" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 11-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 105.4 6.3V8.6a8 8 0 004.4 1.4V6.6A4.6 4.6 0 0116.6 2z"/></svg></a>
+     <a href="https://www.facebook.com/people/Luton-Halal-Shopping-Exhibition/61574927570069/" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6.3c0-.8.2-1.3 1.4-1.3H17V2h-2.6C11.3 2 10 3.6 10 6.3V8H8v3h2v11h4V11h2.7l.3-3z"/></svg></a>
+    </div>
+  <ul class="flinks"><li><a href="#about">About</a></li><li><a href="#events">Events</a></li><li><a href="#exhibit">Exhibit</a></li><li><a href="#sponsor">Sponsor</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li><li><a href="#privacy">Privacy</a></li><li><a href="mailto:info@halalshoppingexpo.co.uk">info@halalshoppingexpo.co.uk</a></li></ul>
+  <div class="ftools tools">
+   <button type="button" id="themeBtn">Dark mode</button>
+   <button type="button" id="listenBtn">Listen to this page</button>
+   <select id="lang" aria-label="Language"><option value="en">English</option><option value="ur">اردو Urdu</option><option value="ar">العربية Arabic</option><option value="bn">বাংলা Bengali</option><option value="pa">ਪੰਜਾਬੀ Punjabi</option><option value="so">Soomaali</option><option value="pl">Polski</option></select>
+  </div>
+  <p class="small" id="langNote" style="margin:0"></p>
+  <div id="google_translate_element" hidden></div>
+  <div class="smr" style="width:100%;margin-top:18px">
+   <a href="https://www.instagram.com/smrdigitaluk" aria-label="Designed and built by SMR Digital (opens Instagram)">Designed &amp; built by <img src="assets/smr-digital-logo-black.svg" alt="SMR Digital"><svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+   <span>© <span id="yr">2026</span> Halal Shopping Expo. Powered by SMR Digital.</span>
+  </div>
+ </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
+<dialog id="dlg"><button class="x" id="dlgX" aria-label="Close">×</button><div id="dlgBody"></div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EMAIL='info@halalshoppingexpo.co.uk';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+const G=[
+['ev/day1-crowd','Busy aisles on day one','Luton 2025','Hall'],['ev/glam-jewels','Glam Jewels','Luton 2025','Fashion'],['ev/kunafa-dreamz','Kunafa Dreamz','Luton 2025','Food'],
+['ev/hall-overview','The main hall','Luton 2025','Hall'],['ev/health-holistics','Health and Holistics','Luton 2025','Beauty'],['ev/obsession-jewels','Obsession Jewels','Luton 2025','Fashion'],
+['ev/dress-palestinian','Dress Palestinian','Luton 2025','Fashion'],['ev/warzone-foods','Warzone Foods','Luton 2025','Food'],['ev/be-artisan','Be Artisan UK','Luton 2025','Beauty'],
+['ev/husn-beauty','Husn Beauty','Luton 2025','Beauty'],['ev/nazrah','Nazrah fragrances','Luton 2025','Hall'],['ev/juicy-lucys','Juicy Lucy\'s','Luton 2025','Food'],
+['ev/kitz-central','Kitz Central','Luton 2025','Fashion'],['ev/naaya-abayas','Naaya Abayas','Luton 2025','Fashion'],['ev/auria-boutique','Auria Boutique','Luton 2025','Fashion'],
+['ev/huriya-designs','Huriya Designs','Luton 2025','Fashion'],['ev/reem-boutique','Reem Boutique','Luton 2025','Fashion'],['ev/nabias-wardrobe','Nabia\'s Wardrobe','Luton 2025','Fashion'],
+['ev/iacademy','iAcademy UK','Luton 2025','Hall'],['ev/mockology','Mockology','Luton 2025','Food'],['ev/outdoor-flags','Flags along the food area','Luton 2025','Outdoors'],
+['ev/flag-sky','Our flag over the venue','Luton 2025','Outdoors'],['ev/hall-visitor','Browsing the hall','Luton 2025','Hall'],['ev/husn-lipsticks','Husn Beauty','Luton 2025','Beauty'],
+['ig/hug','Meeting the community','Luton 2026','Hall'],
+
+
+['ig/ansaam-incense','Ansaam Incense','Luton 2025','Hall'],['ig/illuminique-candles','Illuminique candles','Luton 2025','Hall'],['ig/bookmarks-pink','Illustrated with Ihsan','Luton 2025','Hall'],
+['ig/glamjewels-hall','The hall','Luton 2025','Hall'],['ig/islamic-relief-stall','Islamic Relief UK','Luton 2025','Hall'],['ig/millionwear-stall','MillionWear','Luton 2025','Fashion'],
+['ig/fauzia-panjeeri','Fauzia Cooks','Luton 2025','Food'],['ig/quranic-blueprint','Empowered Publications','Luton 2025','Hall'],['ig/pwrrr-stall','PWRRR','Luton 2025','Food'],
+['ig/flag','Our flag at dusk','Luton 2025','Outdoors'],['ig/drone-outdoor','The food area from above','Luton 2025','Outdoors'],['ig/smr-banner','Partner banners','Luton 2025','Hall']];
+const EX=[['Nurify Skin','nurifyskin','Skincare'],['Ansaam Incense','ansaamuk','Fragrance'],['Illuminique London','illuminiquelondon','Candles'],['Illustrated with Ihsan','illustratedwithihsan','Bookmarks'],['Empowered Publications','empowered_publications','Books'],['MillionWear','millionwear_2025','Streetwear'],['Fauzia Cooks','fauziacooks_','Food'],['PWRRR','pwrrr_x','Supplements'],['Bokitta UK','bokitta.uk','Modest fashion'],['Warzone Foods','wzfoods','Raw honey'],['Rincs Roadside','rincsroadside','Street food'],['ArabicJewlz','arabicjewlz','Jewellery'],['Beard Surgeon','beardsurgeon','Grooming'],['Husn Beauty','husnbeautyltd','Beauty'],['Glam Jewels','glamjewels.x','Jewellery'],['Reem Boutique','reemboutique_uk','Fashion'],['Huriya Designs','huriya_designs','Accessories'],['Nabia\'s Wardrobe','nabias_wardrobe','Fashion'],['iAcademy UK','iacademyuk','Education'],['Auria Boutique','auriaboutique_ldn','Fashion'],['Kitz Central','kitzcentral.s','Football kits'],['Juicy Lucy\'s','juciylucy274','Hot food'],['Nazrah','nazrah.official','Fragrance'],['Dress Palestinian','dresspalestinian','Traditional dress'],['Obsession Jewels','obsessionjewelss','Jewellery'],['Be Artisan UK','be_artisanuk','Beauty'],['Kunafa Dreamz','kunafa_dreamz_official','Desserts'],['Health and Holistics','health.and.holistics','Wellness'],['Mockology','_mockology','Drinks']];
+const P=[
+{n:'Islamic Relief UK',img:'assets/partners/islamic-relief-logo.webp',h:62,d:'Charity partner at our 2025 expo, where visitors raised £2,200 for families in Gaza.',u:'https://www.islamic-relief.org.uk'},
+{n:'Grand Royale',img:'assets/partners/grand-royale-logo.webp',h:76,d:'Events venue in Luton that hosted our first two expos.',u:'https://grandroyale.co.uk/'},
+{n:'Inspire FM 105.1',img:'assets/partners/inspire-fm-logo.svg',h:48,d:'Luton community radio station and media partner for our Luton expos.',u:'https://www.inspirefm.org'},
+{n:'SMR Digital',img:'assets/partners/smr-digital-logo-colour.webp',h:32,d:'Design, print and marketing studio behind the Halal Shopping Expo brand, campaigns and website.',u:'https://smrgraphics.co.uk'}];
+const FAQ=[
+['When and where is the next event?','New dates and cities are being planned. Register your interest on the events page or follow @halalshoppingexpo and you\'ll hear first.'],
+['How much does it cost to visit?','It depends on the event. Some are free to enter and some may have a small ticket charge. Each event\'s entry details are listed when it\'s announced.'],
+['Is there parking?','Parking depends on the venue. We share travel and parking details for each event once the venue is confirmed.'],
+['Is everything halal?','Our events are for halal businesses, and food traders serve halal food only.'],
+['Are events family-friendly?','Yes. Our events are designed as a day out for the whole family.'],
+['How do I get a stall?','Register your interest on the exhibit page. It doesn\'t guarantee a space; we contact successful applicants for each event with stall options and prices.'],
+['How much is a stall?','Prices depend on the event and stall type, and are shared with applicants. We aim to keep stalls affordable for small businesses.'],
+['Can I sell hot food?','Yes. Choose "Food" as your stall type when you register, and tick the food festival if you\'d like to be considered for it.'],
+['Do you run events outside Luton?','Not yet, but we\'re planning expos in more cities. Tell us where you are when you register.'],
+['How can my company sponsor?','See the sponsor page for headline, event, media and giveaway partnerships, or email '+EMAIL+'.']];
+
+/* intro: bag only */
+const intro=$('#intro');
+let seen=null;try{seen=sessionStorage.getItem('hseIntro2')}catch(e){seen='1'}
+if(!reduce&&!seen){intro.hidden=false;const done=()=>{intro.classList.add('out');try{sessionStorage.setItem('hseIntro2','1')}catch(e){}};setTimeout(done,2100)}
+
+/* router */
+const pages=$$('[data-page]'),names=pages.map(p=>p.dataset.page);
+const EXP={about:['About','Why we exist'],events:['Events','Register for future events'],exhibit:['Exhibit','Register your interest'],sponsor:['Sponsor','Headline and partner packages'],gallery:['Gallery','Photos from past expos'],faq:['FAQ','Quick answers'],contact:['Contact','Email and socials']};
+function route(){
+ let h=(location.hash||'#home').slice(1),anchor=null;
+ if(h==='sponsor-form'){h='sponsor';anchor='sponsor-form'}
+ if(!names.includes(h))h='home';
+ pages.forEach(p=>p.classList.toggle('show',p.dataset.page===h));
+ $$('.nav a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.title=(h==='home'?'':pages[names.indexOf(h)].dataset.title+' · ')+'Halal Shopping Expo';
+ $('#explore').hidden=h==='home';
+ if(h!=='home')$('#exploreRow').innerHTML=Object.keys(EXP).filter(k=>k!==h).slice(0,3).map(k=>`<a href="#${k}">${EXP[k][0]}<span>${EXP[k][1]}</span></a>`).join('');
+ document.body.classList.toggle('onhero',h==='home');hdrState();
+ closeDrawer();
+ if(anchor)setTimeout(()=>document.getElementById(anchor).scrollIntoView(),30);else scrollTo(0,0);
+ observe();
+}
+addEventListener('hashchange',route);
+
+const hdr=$('#hdr'),prog=$('#prog'),top=$('#totop');
+const heroEl=$('#hero');function hdrState(){const y=scrollY,on=document.body.classList.contains('onhero');hdr.classList.toggle('solid',!on||y>heroEl.offsetHeight-90);hdr.classList.toggle('small',y>30)}
+addEventListener('scroll',()=>{const y=scrollY,m=document.documentElement.scrollHeight-innerHeight;hdrState();prog.style.width=(m>0?y/m*100:0)+'%';top.classList.toggle('on',y>800)},{passive:true});
+top.onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+
+const dr=$('#drawer');
+function closeDrawer(){dr.classList.remove('open');dr.setAttribute('aria-hidden','true');document.body.classList.remove('lock');$('#burger').setAttribute('aria-expanded','false')}
+$('#burger').onclick=()=>{dr.classList.add('open');dr.setAttribute('aria-hidden','false');document.body.classList.add('lock');$('#burger').setAttribute('aria-expanded','true')};
+$('#close').onclick=closeDrawer;
+addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+
+const hv=$('#heroVid');hv.muted=true;
+if(reduce){hv.removeAttribute('autoplay');hv.pause()}else{const go=()=>hv.play().catch(()=>{});go();hv.addEventListener('canplay',go,{once:true});document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})}
+
+let io;
+function observe(){
+ if(io)io.disconnect();
+ io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');io.unobserve(t);
+  t.querySelectorAll('[data-count]').forEach(b=>{const n=+b.dataset.count,p=b.dataset.prefix||'',s=b.dataset.suffix||'';if(reduce)return;const t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/1600),v=Math.round(n*(1-(1-k)**3));b.textContent=p+v.toLocaleString('en-GB')+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}),{threshold:.12});
+ $$('[data-page].show .rv:not(.in)').forEach(el=>io.observe(el));
+}
+
+/* lightbox */
+const dlg=$('#dlg'),body=$('#dlgBody');let cur=[],ci=0;
+function lb(list,i){cur=list;ci=i;const g=list[i];body.innerHTML=`<div class="lb"><img src="assets/${g[0]}.webp" alt="${esc(g[1])}"><div class="row" style="justify-content:space-between;width:100%"><p>${esc(g[1])}</p><div class="row"><button class="sbtn" id="pv" aria-label="Previous">←</button><button class="sbtn" id="nx" aria-label="Next">→</button></div></div></div>`;$('#pv').onclick=()=>lb(cur,(ci-1+cur.length)%cur.length);$('#nx').onclick=()=>lb(cur,(ci+1)%cur.length);if(!dlg.open)dlg.showModal()}
+$('#dlgX').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('keydown',e=>{if(!$('#pv'))return;if(e.key==='ArrowRight')$('#nx').click();if(e.key==='ArrowLeft')$('#pv').click()});
+const homeSet=G.slice(0,12);
+['#homeGal','#evGal'].forEach(id=>{const el=$(id);el.innerHTML=homeSet.map((g,i)=>`<button data-i="${i}" aria-label="Open photo: ${esc(g[1])}"><img src="assets/${g[0]}.webp" alt="${esc(g[1])}" loading="lazy"></button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)lb(homeSet,+b.dataset.i)}});
+let filt='All';const FL=['All','Hall','Fashion','Beauty','Food','Outdoors'];
+function gal(){const list=G.filter(g=>filt==='All'||g[3]===filt);$('#filters').innerHTML=FL.map(f=>`<button aria-pressed="${f===filt}">${f}</button>`).join('');$('#gal').innerHTML=list.map((g,i)=>`<button data-i="${i}"><img src="assets/${g[0]}.webp" alt="${esc(g[1])}" loading="lazy"><figcaption>${esc(g[1])}</figcaption></button>`).join('');$('#gal').onclick=e=>{const b=e.target.closest('button');if(b)lb(list,+b.dataset.i)}}
+$('#filters').onclick=e=>{const b=e.target.closest('button');if(b){filt=b.textContent;gal()}};gal();
+
+$('#wall').innerHTML=EX.map(x=>`<a href="https://www.instagram.com/${x[1]}/">${esc(x[0])}<span>${esc(x[2])}</span></a>`).join('');
+
+/* partner logos: full colour, smooth transform-based loop, pause on hover, drag or swipe, pop-up */
+function logos(track){const one=P.map((p,i)=>`<button type="button" data-i="${i}" aria-label="${esc(p.n)}"><img src="${p.img}" alt="${esc(p.n)}" style="height:${p.h}px" draggable="false"></button>`).join('');
+ track.innerHTML=one.repeat(4);
+ const box=track.parentElement;let x=0,w=0,hover=false,drag=null,moved=0,last=0,vel=0;
+ const measure=()=>{w=track.scrollWidth/4};
+ const wrap=()=>{if(!w)return;while(x<=-w)x+=w;while(x>0)x-=w};
+ const paint=()=>{track.style.transform=`translate3d(${x}px,0,0)`};
+ box.addEventListener('mouseenter',()=>hover=true);box.addEventListener('mouseleave',()=>hover=false);
+ box.addEventListener('pointerdown',e=>{drag={x:e.clientX,o:x};moved=0;box.setPointerCapture(e.pointerId);box.classList.add('grab')});
+ box.addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-drag.x;moved=Math.max(moved,Math.abs(d));x=drag.o+d;wrap();paint()});
+ const end=()=>{drag=null;box.classList.remove('grab')};box.addEventListener('pointerup',end);box.addEventListener('pointercancel',end);
+ track.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||moved>6)return;const p=P[+b.dataset.i];body.innerHTML=`<div class="pop"><img src="${p.img}" alt="" style="height:${Math.round(p.h*1.1)}px;width:auto;margin:0 auto 22px"><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><a class="btn pri" href="${p.u}">Visit website <span class="ar">↗</span></a></div>`;dlg.showModal()});
+ const tick=t=>{const dt=last?Math.min(48,t-last):16;last=t;if(!w)measure();if(!hover&&!drag&&!reduce&&box.offsetParent&&w){x-=dt*.045;wrap();paint()}requestAnimationFrame(tick)};
+ addEventListener('resize',measure);track.querySelectorAll('img').forEach(im=>im.addEventListener('load',measure));
+ requestAnimationFrame(tick)}
+logos($('#track'));logos($('#track2'));
+
+function faq(q=''){q=q.toLowerCase();const l=FAQ.filter(f=>(f[0]+f[1]).toLowerCase().includes(q));$('#faqList').innerHTML=l.length?l.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join(''):'<p class="muted">Nothing matches that yet. Try another word, or contact us.</p>'}
+faq();$('#faqQ').oninput=e=>faq(e.target.value);
+
+/* forms build a ready message; nothing is sent from the preview */
+function collect(f){const seen={};[...f.elements].forEach(el=>{if(!el.name||el.type==='submit'||el.type==='button')return;if((el.type==='radio'||el.type==='checkbox')&&!el.checked)return;if(!el.value.trim())return;seen[el.name]=seen[el.name]?seen[el.name]+', '+el.value:el.value});return Object.entries(seen).map(([k,v])=>k+': '+v)}
+function check(scope){let ok=true;scope.querySelectorAll('input,select,textarea').forEach(el=>{if(!el.checkValidity()){ok=false;el.style.borderColor='#d9573b'}else el.style.borderColor=''});const bad=scope.querySelector(':invalid:not(form)');if(bad)bad.focus();return ok}
+function result(out,kind,lines){const text=`${kind}: Halal Shopping Expo\n\n`+lines.join('\n');const subj=encodeURIComponent(kind+' · Halal Shopping Expo');
+ out.innerHTML=`<div class="result"><h3>Your message is ready</h3><p class="small">Online sending isn't switched on yet, so nothing has been sent. Send it with one of these:</p><pre>${esc(text)}</pre><div class="row"><a class="btn pri" href="mailto:${EMAIL}?subject=${subj}&body=${encodeURIComponent(text)}">Open in email</a><a class="btn line" href="https://wa.me/?text=${encodeURIComponent(text)}">WhatsApp</a><button class="btn line" type="button" data-copy>Copy text</button></div><p class="small muted" style="margin-top:12px">Our email: ${EMAIL}</p></div>`;
+ out.querySelector('[data-copy]').onclick=async e=>{try{await navigator.clipboard.writeText(text);e.target.textContent='Copied'}catch(err){e.target.textContent='Select the text above to copy'}};
+ out.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})}
+[['#spForm','#spOut'],['#ctForm','#ctOut'],['#nfForm','#nfOut'],['#vfForm','#vfOut']].forEach(([f,o])=>{const F=$(f);F.addEventListener('submit',e=>{e.preventDefault();if(check(F))result($(o),F.dataset.kind,collect(F))})});
+$$('[data-pkg]').forEach(a=>a.addEventListener('click',()=>{$('#s_pkg').value=a.dataset.pkg}));
+const ex=$('#exForm'),stepsEl=$$('#exForm .step'),SL=['About you','Your business','Events and stall'];let st=1;
+function show(){stepsEl.forEach(s=>s.hidden=+s.dataset.step!==st);$$('#exSteps span').forEach((s,i)=>s.classList.toggle('on',i<st));$('#exStepLbl').textContent=`Step ${st} of 3: ${SL[st-1]}`;$('#exBack').hidden=st===1;$('#exNext').hidden=st===3;$('#exSubmit').hidden=st!==3}
+$('#exNext').onclick=()=>{if(check(stepsEl[st-1])){st++;show()}};
+$('#exBack').onclick=()=>{st--;show()};
+ex.addEventListener('submit',e=>{e.preventDefault();if(!check(stepsEl[2]))return;result($('#exOut'),ex.dataset.kind,collect(ex))});
+show();
+
+const root=document.documentElement,tb=$('#themeBtn');
+function setTheme(t){t=t==='dark'?'dark':'light';root.dataset.theme=t;tb.textContent=t==='dark'?'Light mode':'Dark mode'}
+setTheme(store.get('hseTheme'));
+tb.onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';store.set('hseTheme',t);setTheme(t)};
+
+const lsb=$('#listenBtn');
+lsb.onclick=()=>{const ss=window.speechSynthesis;if(!ss){lsb.textContent='Not supported here';return}if(ss.speaking){ss.cancel();lsb.textContent='Listen to this page';return}const u=new SpeechSynthesisUtterance($('[data-page].show').innerText.replace(/\s+/g,' ').slice(0,4000));u.lang='en-GB';u.onend=()=>lsb.textContent='Listen to this page';ss.speak(u);lsb.textContent='Stop reading'};
+
+const live=/halalshoppingexpo\.co\.uk$/.test(location.hostname);
+$('#lang').onchange=e=>{const v=e.target.value;root.dir=(v==='ur'||v==='ar')?'rtl':'ltr';root.lang=v;
+ if(!live){$('#langNote').textContent=v==='en'?'':'Translation runs on the live website. This preview only switches text direction.';return}
+ const go=()=>{const s=document.querySelector('.goog-te-combo');if(s){s.value=v;s.dispatchEvent(new Event('change'))}};
+ if(!window.google||!google.translate){window.gtInit=()=>{new google.translate.TranslateElement({pageLanguage:'en',autoDisplay:false},'google_translate_element');setTimeout(go,600)};const sc=document.createElement('script');sc.src='https://translate.google.com/translate_a/element.js?cb=gtInit';document.body.appendChild(sc)}else go()};
+
+$('#yr').textContent=new Date().getFullYear();
+route();
+}
+</script>
